@@ -6,7 +6,7 @@
     <x-ui.page-header
         eyebrow="Konsol owner"
         title="Pengaturan"
-        description="Kelola identitas usaha, struktur tim, akses, dan katalog dari satu tempat."
+        description="Kelola item layanan, karyawan, izin akses, promo, dan paket langganan dari satu tempat."
     />
 
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

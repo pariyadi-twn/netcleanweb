@@ -8,7 +8,7 @@
 </head>
 <body class="grid min-h-dvh place-items-center bg-chrome px-5 py-10 text-white">
     <main class="w-full max-w-lg rounded-[2rem] border border-white/10 bg-white/[0.06] p-8 text-center shadow-2xl backdrop-blur">
-        <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-accent via-emerald-300 to-cyan-300 text-xl font-black text-chrome">N</span>
+        <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-accent via-brand-300 to-brand-500 text-xl font-black text-chrome">N</span>
         <p class="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-accent">@yield('code')</p>
         <h1 class="mt-3 text-3xl font-extrabold tracking-tight">@yield('heading')</h1>
         <p class="mt-3 text-sm leading-6 text-white/60">@yield('message')</p>

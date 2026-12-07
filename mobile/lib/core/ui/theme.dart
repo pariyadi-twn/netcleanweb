@@ -90,37 +90,37 @@ class AppStatusColors extends ThemeExtension<AppStatusColors> {
 class AppTheme {
   const AppTheme._();
 
-  static const primary = Color(0xFF0E7A63);
-  static const primaryDeep = Color(0xFF063B32);
-  static const primarySoft = Color(0xFFDDF3EB);
-  static const accent = Color(0xFFD7F36A);
-  static const text = Color(0xFF10231D);
-  static const textSecondary = Color(0xFF5B6B65);
+  static const primary = Color(0xFF4F7A10);
+  static const primaryDeep = Color(0xFF263D06);
+  static const primarySoft = Color(0xFFEBF6D4);
+  static const accent = Color(0xFFC6E85C);
+  static const text = Color(0xFF18220E);
+  static const textSecondary = Color(0xFF5E6B54);
   static const surface = Color(0xFFFFFFFF);
-  static const surfaceMuted = Color(0xFFF2F6F4);
-  static const background = Color(0xFFF5F8F6);
-  static const inputFill = Color(0xFFF7FAF8);
-  static const inputBorder = Color(0xFFDCE5E0);
-  static const divider = Color(0xFFE5ECE8);
+  static const surfaceMuted = Color(0xFFF3F6EC);
+  static const background = Color(0xFFF6F9F1);
+  static const inputFill = Color(0xFFF9FBF5);
+  static const inputBorder = Color(0xFFDFE7D3);
+  static const divider = Color(0xFFE6EDDA);
   static const controlRadius = 16.0;
   static const containerRadius = 24.0;
 
   static const heroGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF062F2A), Color(0xFF0B4E43), Color(0xFF0E7A63)],
+    colors: [Color(0xFF15250A), Color(0xFF2C4A10), Color(0xFF4F7A10)],
   );
 
   static const accentGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFE8FF9A), Color(0xFFD7F36A), Color(0xFF9FE3C8)],
+    colors: [Color(0xFFE4F9A8), Color(0xFFC6E85C), Color(0xFF9FD64A)],
   );
 
   static const canvasGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFF9FCFA), Color(0xFFF2F7F4), Color(0xFFF7FAF8)],
+    colors: [Color(0xFFFAFCF7), Color(0xFFF5F8F0), Color(0xFFF9FBF4)],
   );
 
   static ThemeData get light {
@@ -129,11 +129,11 @@ class AppTheme {
       onPrimary: Colors.white,
       primaryContainer: primarySoft,
       onPrimaryContainer: primaryDeep,
-      secondary: Color(0xFF3D6B5F),
+      secondary: Color(0xFF556B2F),
       onSecondary: Colors.white,
-      secondaryContainer: Color(0xFFE3F2EC),
-      onSecondaryContainer: Color(0xFF123B31),
-      tertiary: Color(0xFF58681E),
+      secondaryContainer: Color(0xFFEAF3DC),
+      onSecondaryContainer: Color(0xFF253412),
+      tertiary: Color(0xFF556B2F),
       onTertiary: Colors.white,
       tertiaryContainer: Color(0xFFEFF7C8),
       onTertiaryContainer: Color(0xFF222B00),
@@ -143,13 +143,13 @@ class AppTheme {
       onError: Colors.white,
       errorContainer: Color(0xFFFEECE9),
       onErrorContainer: Color(0xFF7A1A12),
-      outline: Color(0xFF7C8D86),
+      outline: Color(0xFF6F7D64),
       outlineVariant: divider,
       shadow: Color(0x1A0B1F19),
       scrim: Color(0x990B1F19),
-      inverseSurface: Color(0xFF16241F),
-      onInverseSurface: Color(0xFFF1F6F3),
-      inversePrimary: Color(0xFF8ADBC8),
+      inverseSurface: Color(0xFF1C2614),
+      onInverseSurface: Color(0xFFF3F7EC),
+      inversePrimary: Color(0xFFA7D24F),
       surfaceTint: primary,
     );
 
@@ -286,7 +286,7 @@ class AppTheme {
         ),
         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         hintStyle: TextStyle(
-          color: Color(0xFF8A9A93),
+          color: Color(0xFF8B9880),
           fontSize: 14,
           fontWeight: FontWeight.w400,
         ),
@@ -301,8 +301,8 @@ class AppTheme {
           fontWeight: FontWeight.w700,
         ),
         helperStyle: TextStyle(color: textSecondary, fontSize: 12, height: 1.4),
-        prefixIconColor: Color(0xFF7B8C85),
-        suffixIconColor: Color(0xFF7B8C85),
+        prefixIconColor: Color(0xFF7E8B74),
+        suffixIconColor: Color(0xFF7E8B74),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -330,7 +330,7 @@ class AppTheme {
             fontSize: 14.5,
             fontWeight: FontWeight.w700,
           ),
-          side: const BorderSide(color: Color(0xFFCBD9D3)),
+          side: const BorderSide(color: Color(0xFFCBD6BC)),
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(controlRadius)),
           ),
@@ -427,7 +427,7 @@ class AppTheme {
         ),
       ),
       snackBarTheme: const SnackBarThemeData(
-        backgroundColor: Color(0xFF10231D),
+        backgroundColor: Color(0xFF18220E),
         contentTextStyle: TextStyle(color: Colors.white, fontSize: 14),
         actionTextColor: accent,
         behavior: SnackBarBehavior.floating,

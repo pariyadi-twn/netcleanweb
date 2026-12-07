@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="NetClean menyatukan kasir, produksi, QC, serah terima, dan kontrol owner laundry dalam satu alur yang rapi.">
-        <meta name="theme-color" content="#061225">
+        <meta name="theme-color" content="#0d1c11">
         <meta property="og:type" content="website">
         <meta property="og:title" content="NetClean — Operasional laundry dalam satu alur">
         <meta property="og:description" content="Dari nota kasir sampai serah terima, semua tercatat dan mudah dipantau.">
@@ -13,15 +13,15 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="bg-white text-ink antialiased selection:bg-lime-300 selection:text-slate-950">
+    <body class="bg-white text-ink antialiased selection:bg-brand-400 selection:text-slate-950">
         <a href="#main" class="sr-only z-[100] rounded-lg bg-white px-4 py-3 font-semibold text-slate-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
             Lewati ke konten
         </a>
 
-        <header class="absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-[#061225] via-[#061225]/85 to-transparent text-white">
+        <header class="absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-chrome via-chrome/85 to-transparent text-white">
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:py-7">
                 <a href="/" class="flex items-center gap-3 rounded-xl" aria-label="NetClean, kembali ke beranda">
-                    <span class="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-lime-300 via-emerald-300 to-cyan-300 text-base font-black tracking-tight text-[#061225] shadow-lg shadow-lime-300/10">
+                    <span class="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-brand-300 via-brand-400 to-brand-500 text-base font-black tracking-tight text-chrome shadow-lg shadow-brand-400/10">
                         N
                     </span>
                     <span class="leading-none">
@@ -34,6 +34,7 @@
                     <a href="#fitur" class="transition hover:text-white">Fitur</a>
                     <a href="#alur" class="transition hover:text-white">Alur kerja</a>
                     <a href="#peran" class="transition hover:text-white">Untuk siapa</a>
+                    <a href="#harga" class="transition hover:text-white">Harga</a>
                     <a href="#faq" class="transition hover:text-white">FAQ</a>
                 </nav>
 
@@ -49,7 +50,7 @@
                     @endauth
 
                     @if (Route::has('register'))
-                        <a href="{{ route('register') }}" class="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-lime-300 px-3 py-2.5 text-xs font-bold text-[#061225] shadow-lg shadow-lime-300/10 transition hover:bg-lime-200 sm:gap-2 sm:px-5 sm:text-sm">
+                        <a href="{{ route('register') }}" class="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-400 px-3 py-2.5 text-xs font-bold text-chrome shadow-lg shadow-brand-400/10 transition hover:bg-brand-300 sm:gap-2 sm:px-5 sm:text-sm">
                             <span class="sm:hidden">Mulai</span>
                             <span class="hidden sm:inline">Mulai sekarang</span>
                             <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -62,25 +63,25 @@
         </header>
 
         <main id="main">
-            <section class="relative overflow-hidden bg-[#061225] text-white">
+            <section class="relative overflow-hidden bg-chrome text-white">
                 <div aria-hidden="true" class="landing-grid absolute inset-0 opacity-70"></div>
                 <div aria-hidden="true" class="absolute -left-32 top-24 h-96 w-96 rounded-full bg-brand-600/30 blur-3xl"></div>
-                <div aria-hidden="true" class="absolute -right-24 top-8 h-[28rem] w-[28rem] rounded-full bg-cyan-400/15 blur-3xl"></div>
-                <div aria-hidden="true" class="absolute bottom-0 left-1/2 h-64 w-[42rem] -translate-x-1/2 rounded-full bg-lime-300/10 blur-3xl"></div>
+                <div aria-hidden="true" class="absolute -right-24 top-8 h-[28rem] w-[28rem] rounded-full bg-brand-400/15 blur-3xl"></div>
+                <div aria-hidden="true" class="absolute bottom-0 left-1/2 h-64 w-[42rem] -translate-x-1/2 rounded-full bg-brand-400/10 blur-3xl"></div>
 
                 <section class="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-32 sm:px-8 sm:pb-24 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:pb-28 lg:pt-40">
                     <div class="max-w-2xl">
                         <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-white/75 backdrop-blur">
                             <span class="relative flex size-2">
-                                <span class="absolute inline-flex size-full animate-ping rounded-full bg-lime-300 opacity-60"></span>
-                                <span class="relative inline-flex size-2 rounded-full bg-lime-300"></span>
+                                <span class="absolute inline-flex size-full animate-ping rounded-full bg-brand-400 opacity-60"></span>
+                                <span class="relative inline-flex size-2 rounded-full bg-brand-400"></span>
                             </span>
                             Platform operasional laundry
                         </div>
 
                         <h1 class="mt-7 text-balance text-[2.8rem] font-extrabold leading-[1.03] tracking-[-0.045em] sm:text-6xl lg:text-[4.35rem]">
                             Laundry jalan rapi.
-                            <span class="block bg-gradient-to-r from-lime-200 via-emerald-200 to-cyan-200 bg-clip-text text-transparent">Tanpa tumpukan kertas.</span>
+                            <span class="block bg-gradient-to-r from-brand-300 via-brand-300 to-brand-400 bg-clip-text text-transparent">Tanpa tumpukan kertas.</span>
                         </h1>
 
                         <p class="mt-6 max-w-xl text-pretty text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
@@ -89,7 +90,7 @@
 
                         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                             @if (Route::has('register'))
-                                <a href="{{ route('register') }}" class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#061225] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-lime-200">
+                                <a href="{{ route('register') }}" class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-chrome shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-brand-300">
                                     Buat akun owner
                                     <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                         <path d="M4.167 10h11.666M10.833 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -106,28 +107,28 @@
 
                         <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-white/55">
                             <span class="inline-flex items-center gap-2">
-                                <svg class="size-4 text-lime-300" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <svg class="size-4 text-brand-400" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                 Web untuk owner
                             </span>
                             <span class="inline-flex items-center gap-2">
-                                <svg class="size-4 text-lime-300" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <svg class="size-4 text-brand-400" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                 Android untuk staf
                             </span>
                             <span class="inline-flex items-center gap-2">
-                                <svg class="size-4 text-lime-300" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <svg class="size-4 text-brand-400" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                 Siap multi-cabang
                             </span>
                         </div>
                     </div>
 
                     <div class="relative mx-auto w-full max-w-[31rem] lg:max-w-none" aria-hidden="true">
-                        <div aria-hidden="true" class="absolute -inset-8 rounded-[3rem] bg-gradient-to-tr from-brand-600/30 via-cyan-400/10 to-lime-300/20 blur-3xl"></div>
+                        <div aria-hidden="true" class="absolute -inset-8 rounded-[3rem] bg-gradient-to-tr from-brand-600/30 via-brand-400/10 to-brand-400/20 blur-3xl"></div>
 
                         <div class="relative rounded-[2.1rem] border border-white/15 bg-white/[0.07] p-2 shadow-2xl shadow-black/40 backdrop-blur-xl">
                             <div class="overflow-hidden rounded-[1.7rem] bg-[#f7f9fc] text-ink">
                                 <div class="flex items-center justify-between border-b border-slate-200/80 bg-white px-5 py-4">
                                     <div class="flex items-center gap-2.5">
-                                        <span class="grid size-8 place-items-center rounded-lg bg-[#061225] text-xs font-bold text-lime-300">NC</span>
+                                        <span class="grid size-8 place-items-center rounded-lg bg-chrome text-xs font-bold text-brand-400">NC</span>
                                         <div>
                                             <p class="text-xs font-bold">Cabang Kemang</p>
                                             <p class="mt-0.5 flex items-center gap-1.5 text-[10px] font-medium text-slate-500">
@@ -170,9 +171,9 @@
                                                 <p class="text-[10px] font-semibold text-slate-400">Total tagihan</p>
                                                 <p class="mt-0.5 text-xl font-extrabold tracking-tight">Rp84.000</p>
                                             </div>
-                                            <span class="inline-flex items-center gap-1.5 rounded-xl bg-[#061225] px-3.5 py-2.5 text-[11px] font-bold text-white">
+                                            <span class="inline-flex items-center gap-1.5 rounded-xl bg-chrome px-3.5 py-2.5 text-[11px] font-bold text-white">
                                                 Terima bayar
-                                                <svg class="size-3.5 text-lime-300" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                                <svg class="size-3.5 text-brand-400" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                             </span>
                                         </div>
                                     </div>
@@ -199,8 +200,8 @@
                             </div>
                         </div>
 
-                        <div class="absolute -right-4 top-16 hidden items-center gap-3 rounded-2xl border border-white/15 bg-[#0b1d38]/95 p-3 pr-4 shadow-2xl shadow-black/30 backdrop-blur-xl motion-safe:animate-float sm:flex">
-                            <span class="grid size-9 place-items-center rounded-xl bg-lime-300 text-[#061225]">
+                        <div class="absolute -right-4 top-16 hidden items-center gap-3 rounded-2xl border border-white/15 bg-chrome-soft/95 p-3 pr-4 shadow-2xl shadow-black/30 backdrop-blur-xl motion-safe:animate-float sm:flex">
+                            <span class="grid size-9 place-items-center rounded-xl bg-brand-400 text-chrome">
                                 <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </span>
                             <div>
@@ -209,8 +210,8 @@
                             </div>
                         </div>
 
-                        <div class="absolute -bottom-5 -left-4 hidden items-center gap-3 rounded-2xl border border-white/15 bg-[#0b1d38]/95 p-3 pr-4 shadow-2xl shadow-black/30 backdrop-blur-xl motion-safe:animate-float [animation-delay:1.4s] sm:flex">
-                            <span class="grid size-9 place-items-center rounded-xl bg-cyan-300 text-[#061225]">
+                        <div class="absolute -bottom-5 -left-4 hidden items-center gap-3 rounded-2xl border border-white/15 bg-chrome-soft/95 p-3 pr-4 shadow-2xl shadow-black/30 backdrop-blur-xl motion-safe:animate-float [animation-delay:1.4s] sm:flex">
+                            <span class="grid size-9 place-items-center rounded-xl bg-brand-300 text-chrome">
                                 <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.333 6.667h13.334M5 10h10M7.5 13.333h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                             </span>
                             <div>
@@ -224,15 +225,15 @@
                 <section class="relative z-10 border-t border-white/10 bg-white/[0.03]">
                     <div class="mx-auto grid max-w-7xl gap-px px-5 sm:px-8 md:grid-cols-3">
                         <div class="flex items-center gap-3 py-5 md:py-6">
-                            <span class="text-xs font-bold text-lime-300">01</span>
+                            <span class="text-xs font-bold text-brand-400">01</span>
                             <p class="text-sm font-semibold text-white/80">Nota dibuat, pembayaran tercatat</p>
                         </div>
                         <div class="flex items-center gap-3 border-t border-white/10 py-5 md:border-l md:border-t-0 md:pl-8 md:py-6">
-                            <span class="text-xs font-bold text-cyan-300">02</span>
+                            <span class="text-xs font-bold text-brand-300">02</span>
                             <p class="text-sm font-semibold text-white/80">Produksi berjalan, QC menjaga mutu</p>
                         </div>
                         <div class="flex items-center gap-3 border-t border-white/10 py-5 md:border-l md:border-t-0 md:pl-8 md:py-6">
-                            <span class="text-xs font-bold text-emerald-300">03</span>
+                            <span class="text-xs font-bold text-brand-400">03</span>
                             <p class="text-sm font-semibold text-white/80">Owner melihat semuanya, tanpa tebak-tebakan</p>
                         </div>
                     </div>
@@ -285,10 +286,10 @@
                         </div>
                     </article>
 
-                    <article class="relative overflow-hidden rounded-3xl bg-[#061225] p-6 text-white shadow-xl shadow-slate-900/10 sm:p-8 lg:col-span-5">
-                        <div aria-hidden="true" class="absolute -right-16 -top-16 size-52 rounded-full bg-cyan-400/20 blur-2xl"></div>
+                    <article class="relative overflow-hidden rounded-3xl bg-chrome p-6 text-white shadow-xl shadow-slate-900/10 sm:p-8 lg:col-span-5">
+                        <div aria-hidden="true" class="absolute -right-16 -top-16 size-52 rounded-full bg-brand-400/20 blur-2xl"></div>
                         <div class="relative">
-                            <span class="grid size-11 place-items-center rounded-2xl bg-white/10 text-cyan-300 ring-1 ring-inset ring-white/10">
+                            <span class="grid size-11 place-items-center rounded-2xl bg-white/10 text-brand-300 ring-1 ring-inset ring-white/10">
                                 <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                     <path d="M7 6.5h10M7 12h10M7 17.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
                                     <path d="m15.5 16.5 1.5 1.5 3-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -302,13 +303,13 @@
                             <div class="mt-7 space-y-2" aria-hidden="true">
                                 <div class="flex items-center justify-between rounded-xl bg-white/[0.06] px-4 py-3 ring-1 ring-inset ring-white/10">
                                     <span class="text-xs font-semibold text-white/80">Cuci · 3 kg</span>
-                                    <span class="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[9px] font-bold text-emerald-300">Selesai</span>
+                                    <span class="rounded-full bg-brand-400/15 px-2 py-0.5 text-[9px] font-bold text-brand-400">Selesai</span>
                                 </div>
                                 <div class="flex items-center justify-between rounded-xl bg-white/[0.06] px-4 py-3 ring-1 ring-inset ring-white/10">
                                     <span class="text-xs font-semibold text-white/80">Setrika · 3 kg</span>
                                     <span class="rounded-full bg-amber-400/15 px-2 py-0.5 text-[9px] font-bold text-amber-300">Berjalan</span>
                                 </div>
-                                <div class="flex items-center justify-between rounded-xl bg-lime-300 px-4 py-3 text-[#061225]">
+                                <div class="flex items-center justify-between rounded-xl bg-brand-400 px-4 py-3 text-chrome">
                                     <span class="text-xs font-bold">QC akhir</span>
                                     <span class="text-[9px] font-extrabold uppercase tracking-wider">Berikutnya</span>
                                 </div>
@@ -422,7 +423,7 @@
                                 ['04', 'Serah terima', 'Order siap diambil, bukti tercatat, dan riwayat pelanggan tetap tersimpan.'],
                             ] as [$number, $title, $copy])
                                 <li class="relative flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:gap-5 sm:p-5">
-                                    <span class="relative z-10 grid size-9 shrink-0 place-items-center rounded-full bg-[#061225] text-[11px] font-bold text-lime-300 ring-4 ring-canvas sm:size-11 sm:text-xs">
+                                    <span class="relative z-10 grid size-9 shrink-0 place-items-center rounded-full bg-chrome text-[11px] font-bold text-brand-400 ring-4 ring-canvas sm:size-11 sm:text-xs">
                                         {{ $number }}
                                     </span>
                                     <div class="min-w-0 pt-0.5 sm:pt-1">
@@ -514,9 +515,9 @@
                     </article>
                 </div>
 
-                <div class="mt-14 overflow-hidden rounded-3xl bg-[#061225] px-6 py-10 text-white sm:px-10 sm:py-12 lg:flex lg:items-center lg:justify-between lg:gap-10">
+                <div class="mt-14 overflow-hidden rounded-3xl bg-chrome px-6 py-10 text-white sm:px-10 sm:py-12 lg:flex lg:items-center lg:justify-between lg:gap-10">
                     <div class="max-w-2xl">
-                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-lime-300">Dibuat untuk ritme laundry</p>
+                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-400">Dibuat untuk ritme laundry</p>
                         <p class="mt-4 text-balance text-2xl font-bold tracking-tight sm:text-3xl">
                             Satu sumber kebenaran, dari meja kasir sampai meja lipat.
                         </p>
@@ -526,6 +527,121 @@
                             <span class="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-white/70">{{ $item }}</span>
                         @endforeach
                     </div>
+                </div>
+            </section>
+
+            <section id="harga" class="scroll-mt-8 border-y border-slate-200 bg-canvas">
+                <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
+                    <div class="mx-auto max-w-2xl text-center">
+                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-600">Paket &amp; harga</p>
+                        <h2 class="mt-4 text-balance text-3xl font-extrabold tracking-[-0.035em] text-ink sm:text-4xl lg:text-5xl">
+                            Tumbuh dari Rumahan sampai Bisnis.
+                        </h2>
+                        <p class="mt-5 text-pretty text-base leading-7 text-muted">
+                            Mulai dari satu outlet di rumah, tambah modul operasional saat ramai, lalu buka cabang tanpa pindah sistem.
+                        </p>
+                    </div>
+
+                    <div class="mt-12 grid gap-5 lg:grid-cols-3 lg:items-start">
+                        <article class="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+                            <div class="flex items-center justify-between">
+                                <span class="grid size-11 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+                                    <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 10.5 12 3l8.5 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                                <span class="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Starter</span>
+                            </div>
+                            <h3 class="mt-5 text-xl font-extrabold tracking-tight text-ink">Paket Rumahan</h3>
+                            <p class="mt-2 text-sm leading-6 text-muted">Untuk usaha laundry dari rumah yang baru mulai rapi.</p>
+
+                            <ul class="mt-6 space-y-3 text-sm text-muted">
+                                @foreach ([
+                                    'Aplikasi Owner',
+                                    'Aplikasi Kasir Point of Sales (POS)',
+                                    '1 Outlet',
+                                    'Cetak Struk Thermal',
+                                    'Catat Transaksi Tunai/QRIS',
+                                    'Data Pelanggan',
+                                    'Laporan Harian',
+                                ] as $item)
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="mt-0.5 size-4 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                        {{ $item }}
+                                    </li>
+                                @endforeach
+                            </ul>
+
+                            @if (Route::has('register'))
+                                <a href="{{ route('register') }}" class="mt-8 inline-flex min-h-12 items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-ink transition hover:border-brand-600/40 hover:bg-brand-50">
+                                    Mulai paket Rumahan
+                                </a>
+                            @endif
+                        </article>
+
+                        <article class="relative flex flex-col overflow-hidden rounded-3xl border-2 border-brand-500 bg-white p-6 shadow-xl shadow-brand-500/10 sm:p-8">
+                            <div aria-hidden="true" class="absolute -right-20 -top-20 size-52 rounded-full bg-brand-200/40 blur-3xl"></div>
+                            <div class="relative flex items-center justify-between">
+                                <span class="grid size-11 place-items-center rounded-2xl bg-brand-600 text-white">
+                                    <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V10M9 20V4M14 20v-7M19 20V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                                </span>
+                                <span class="rounded-full bg-brand-600 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Paling populer</span>
+                            </div>
+                            <h3 class="relative mt-5 text-xl font-extrabold tracking-tight text-ink">Paket Operasional <span class="text-brand-600">(Pro)</span></h3>
+                            <p class="relative mt-2 text-sm leading-6 text-muted">Semua fitur Rumahan, plus kontrol operasional dan keuangan.</p>
+
+                            <ul class="relative mt-6 space-y-3 text-sm text-muted">
+                                @foreach ([
+                                    'Semua fitur Rumahan',
+                                    '1 Outlet — aplikasi owner, aplikasi kasir, dan supervisor',
+                                    'Laporan Piutang dan Keuangan',
+                                ] as $item)
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="mt-0.5 size-4 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                        {{ $item }}
+                                    </li>
+                                @endforeach
+                            </ul>
+
+                            @if (Route::has('register'))
+                                <a href="{{ route('register') }}" class="relative mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-700">
+                                    Mulai paket Pro
+                                    <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666M10.833 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </a>
+                            @endif
+                        </article>
+
+                        <article class="flex flex-col rounded-3xl bg-chrome p-6 text-white shadow-xl sm:p-8">
+                            <div class="flex items-center justify-between">
+                                <span class="grid size-11 place-items-center rounded-2xl bg-white/10 text-brand-300 ring-1 ring-inset ring-white/10">
+                                    <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                                </span>
+                                <span class="rounded-full bg-brand-400/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-300">Multi-cabang</span>
+                            </div>
+                            <h3 class="mt-5 text-xl font-extrabold tracking-tight">Paket Bisnis</h3>
+                            <p class="mt-2 text-sm leading-6 text-white/60">Semua fitur Pro, plus kontrol penuh untuk jaringan cabang.</p>
+
+                            <ul class="mt-6 space-y-3 text-sm text-white/70">
+                                @foreach ([
+                                    'Semua fitur Pro',
+                                    'Multi Outlet, Multi Staff',
+                                    'Dashboard Cabang',
+                                    'Hak Akses Penuh',
+                                ] as $item)
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="mt-0.5 size-4 shrink-0 text-brand-300" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                        {{ $item }}
+                                    </li>
+                                @endforeach
+                            </ul>
+
+                            @if (Route::has('register'))
+                                <a href="{{ route('register') }}" class="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-chrome transition hover:-translate-y-0.5 hover:bg-brand-200">
+                                    Mulai paket Bisnis
+                                </a>
+                            @endif
+                        </article>
+                    </div>
+
+                    <p class="mt-8 text-center text-sm text-muted">Butuh bantuan memilih paket? Konsultasikan skala operasional kamu dengan tim kami saat pendaftaran.</p>
                 </div>
             </section>
 
@@ -564,13 +680,13 @@
             </section>
 
             <section class="px-5 pb-20 sm:px-8 sm:pb-24">
-                <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#061225] px-6 py-14 text-center text-white sm:px-12 sm:py-20">
+                <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-chrome px-6 py-14 text-center text-white sm:px-12 sm:py-20">
                     <div aria-hidden="true" class="landing-grid absolute inset-0 opacity-60"></div>
                     <div aria-hidden="true" class="absolute -left-20 -top-24 size-72 rounded-full bg-brand-600/30 blur-3xl"></div>
-                    <div aria-hidden="true" class="absolute -bottom-24 -right-16 size-72 rounded-full bg-lime-300/15 blur-3xl"></div>
+                    <div aria-hidden="true" class="absolute -bottom-24 -right-16 size-72 rounded-full bg-brand-400/15 blur-3xl"></div>
 
                     <div class="relative mx-auto max-w-3xl">
-                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-lime-300">Mulai dari satu cabang</p>
+                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-400">Mulai dari satu cabang</p>
                         <h2 class="mt-4 text-balance text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl">
                             Operasional lebih ringan. Tim lebih tenang.
                         </h2>
@@ -579,7 +695,7 @@
                         </p>
                         <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                             @if (Route::has('register'))
-                                <a href="{{ route('register') }}" class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-lime-300 px-6 py-3 text-sm font-bold text-[#061225] transition hover:-translate-y-0.5 hover:bg-lime-200">
+                                <a href="{{ route('register') }}" class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-400 px-6 py-3 text-sm font-bold text-chrome transition hover:-translate-y-0.5 hover:bg-brand-300">
                                     Buat akun owner
                                     <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666M10.833 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                 </a>
@@ -598,7 +714,7 @@
                 <div class="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
                     <div class="max-w-xs">
                         <a href="/" class="inline-flex items-center gap-3 rounded-xl" aria-label="NetClean, kembali ke beranda">
-                            <span class="grid size-9 place-items-center rounded-xl bg-[#061225] text-sm font-black text-lime-300">N</span>
+                            <span class="grid size-9 place-items-center rounded-xl bg-chrome text-sm font-black text-brand-400">N</span>
                             <span class="text-base font-bold tracking-tight">NetClean</span>
                         </a>
                         <p class="mt-4 text-sm leading-6 text-muted">
@@ -613,6 +729,7 @@
                                 <li><a href="#fitur" class="transition hover:text-ink">Fitur</a></li>
                                 <li><a href="#alur" class="transition hover:text-ink">Alur kerja</a></li>
                                 <li><a href="#peran" class="transition hover:text-ink">Untuk siapa</a></li>
+                                <li><a href="#harga" class="transition hover:text-ink">Harga</a></li>
                                 <li><a href="#faq" class="transition hover:text-ink">FAQ</a></li>
                             </ul>
                         </div>

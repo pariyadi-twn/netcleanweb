@@ -8,6 +8,7 @@ use App\Modules\Cash\Models\CashTransfer;
 use App\Modules\Cash\Models\Expense;
 use App\Modules\Catalog\Models\PriceBook;
 use App\Modules\Catalog\Models\PriceEntry;
+use App\Modules\Catalog\Models\Promotion;
 use App\Modules\Catalog\Models\Service;
 use App\Modules\Catalog\Models\WorkflowTemplate;
 use App\Modules\Customer\Models\Customer;
@@ -48,6 +49,7 @@ use App\Policies\PaymentPolicy;
 use App\Policies\PriceBookPolicy;
 use App\Policies\PriceEntryPolicy;
 use App\Policies\ProductionTaskPolicy;
+use App\Policies\PromotionPolicy;
 use App\Policies\RefundPolicy;
 use App\Policies\ReportExportPolicy;
 use App\Policies\RolePolicy;
@@ -106,6 +108,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Order::class, OrderPolicy::class);
         Gate::policy(PriceBook::class, PriceBookPolicy::class);
         Gate::policy(PriceEntry::class, PriceEntryPolicy::class);
+        Gate::policy(Promotion::class, PromotionPolicy::class);
         Gate::policy(Service::class, ServicePolicy::class);
         Gate::policy(WorkflowTemplate::class, WorkflowTemplatePolicy::class);
 

@@ -13,10 +13,12 @@ use App\Http\Controllers\Owner\FinanceController;
 use App\Http\Controllers\Owner\OrderController;
 use App\Http\Controllers\Owner\OrganizationController;
 use App\Http\Controllers\Owner\ProductionController;
+use App\Http\Controllers\Owner\PromoController;
 use App\Http\Controllers\Owner\ReportController;
 use App\Http\Controllers\Owner\RoleController;
 use App\Http\Controllers\Owner\SettingsController;
 use App\Http\Controllers\Owner\StaffController;
+use App\Http\Controllers\Owner\SubscriptionController;
 use App\Http\Controllers\Platform\PlatformDashboardController;
 use App\Http\Controllers\Platform\PlatformWebDataRequestController;
 use App\Http\Controllers\Prototype\CashierPrototypeController;
@@ -61,6 +63,12 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         Route::middleware(['tenant.web', 'web.console'])->group(function (): void {
             Route::get('/dashboard', DashboardController::class)->name('dashboard');
             Route::get('/settings', SettingsController::class)->name('settings.index');
+
+            Route::get('/promos', [PromoController::class, 'index'])->name('promos.index');
+            Route::post('/promos', [PromoController::class, 'store'])->name('promos.store');
+            Route::post('/promos/{promotion}/toggle', [PromoController::class, 'toggle'])->name('promos.toggle');
+
+            Route::get('/subscription', [SubscriptionController::class, 'index'])->name('subscription.index');
 
             Route::get('/organization', [OrganizationController::class, 'index'])->name('organization.index');
             Route::put('/organization', [OrganizationController::class, 'update'])->name('organization.update');

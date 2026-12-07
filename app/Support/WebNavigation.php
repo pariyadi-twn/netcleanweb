@@ -76,6 +76,43 @@ final class WebNavigation
                 'active' => 'settings.*',
                 'permissions' => [PermissionCode::MembershipsManage, PermissionCode::RolesManage, PermissionCode::BranchesView, PermissionCode::MembershipsView, PermissionCode::CatalogView],
                 'any' => true,
+                'children' => [
+                    [
+                        'label' => 'Item Layanan',
+                        'route' => 'catalog.index',
+                        'active' => 'catalog.*',
+                        'permissions' => [PermissionCode::CatalogView],
+                        'any' => false,
+                    ],
+                    [
+                        'label' => 'Karyawan',
+                        'route' => 'staff.index',
+                        'active' => 'staff.*',
+                        'permissions' => [PermissionCode::MembershipsView],
+                        'any' => false,
+                    ],
+                    [
+                        'label' => 'Permission/Izin',
+                        'route' => 'roles.index',
+                        'active' => 'roles.*',
+                        'permissions' => [PermissionCode::RolesManage],
+                        'any' => false,
+                    ],
+                    [
+                        'label' => 'Promo/Diskon',
+                        'route' => 'promos.index',
+                        'active' => 'promos.*',
+                        'permissions' => [PermissionCode::CatalogManage],
+                        'any' => false,
+                    ],
+                    [
+                        'label' => 'Paket Langganan',
+                        'route' => 'subscription.index',
+                        'active' => 'subscription.*',
+                        'permissions' => [PermissionCode::MembershipsManage],
+                        'any' => false,
+                    ],
+                ],
             ],
         ];
 
@@ -84,6 +121,17 @@ final class WebNavigation
         foreach ($items as $item) {
             if (! Route::has($item['route']) || ! self::allows($context, $item['permissions'], $item['any'])) {
                 continue;
+            }
+
+            if (array_key_exists('children', $item)) {
+                $item['children'] = array_values(array_filter(
+                    $item['children'],
+                    fn (array $child): bool => Route::has($child['route']) && self::allows($context, $child['permissions'], $child['any']),
+                ));
+
+                if ($item['children'] === [] && $item['route'] !== 'settings.index') {
+                    continue;
+                }
             }
 
             $groups[$item['group']][] = $item;

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#061225">
+    <meta name="theme-color" content="#0d1c11">
     <title>@yield('title', 'NetClean')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -14,7 +14,7 @@
     @isset($tenant)
     <aside class="fixed inset-y-0 left-0 z-30 hidden w-[17.5rem] flex-col bg-chrome text-white lg:flex">
             <div class="flex h-[4.5rem] items-center gap-3 border-b border-white/10 px-6">
-                <span class="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-accent via-emerald-300 to-cyan-300 text-base font-black text-chrome">N</span>
+                <span class="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-accent via-brand-300 to-brand-500 text-base font-black text-chrome">N</span>
                 <span class="leading-none">
                     <span class="block text-base font-bold tracking-tight">NetClean</span>
                     <span class="mt-1 block text-[9px] font-bold uppercase tracking-[0.2em] text-white/40">Konsol owner</span>
@@ -129,6 +129,7 @@
                         str_starts_with($currentRoute, 'production.') && $currentRoute !== 'production.index' => route('production.index'),
                         str_starts_with($currentRoute, 'finance.') && $currentRoute !== 'finance.index' => route('finance.index'),
                         str_starts_with($currentRoute, 'reports.') && $currentRoute !== 'reports.index' => route('reports.index'),
+                        in_array($currentRoute, ['promos.index', 'subscription.index'], true) => route('settings.index'),
                         $currentRoute === 'settings.index' => route('dashboard'),
                         default => route('dashboard'),
                     };

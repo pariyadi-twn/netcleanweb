@@ -14,6 +14,36 @@ class SettingsController extends Controller
     {
         $sections = array_values(array_filter([
             [
+                'label' => 'Item Layanan',
+                'description' => 'Layanan, workflow, dan price book.',
+                'route' => 'catalog.index',
+                'permission' => PermissionCode::CatalogView,
+            ],
+            [
+                'label' => 'Karyawan',
+                'description' => 'Akun, penugasan staf ke cabang dan lokasi.',
+                'route' => 'staff.index',
+                'permission' => PermissionCode::MembershipsView,
+            ],
+            [
+                'label' => 'Permission/Izin',
+                'description' => 'Atur akses setiap peran staf.',
+                'route' => 'roles.index',
+                'permission' => PermissionCode::RolesManage,
+            ],
+            [
+                'label' => 'Promo/Diskon',
+                'description' => 'Kode promo dan potongan harga untuk pelanggan.',
+                'route' => 'promos.index',
+                'permission' => PermissionCode::CatalogManage,
+            ],
+            [
+                'label' => 'Paket Langganan',
+                'description' => 'Paket berlangganan dan status paket aktif.',
+                'route' => 'subscription.index',
+                'permission' => PermissionCode::MembershipsManage,
+            ],
+            [
                 'label' => 'Organisasi',
                 'description' => 'Identitas usaha dan zona waktu.',
                 'route' => 'organization.index',
@@ -24,24 +54,6 @@ class SettingsController extends Controller
                 'description' => 'Profil cabang, alamat, dan lokasi kerja.',
                 'route' => 'branches.index',
                 'permission' => PermissionCode::BranchesView,
-            ],
-            [
-                'label' => 'Staf',
-                'description' => 'Penugasan staf ke cabang dan lokasi.',
-                'route' => 'staff.index',
-                'permission' => PermissionCode::MembershipsView,
-            ],
-            [
-                'label' => 'Peran & izin',
-                'description' => 'Atur akses setiap peran staf.',
-                'route' => 'roles.index',
-                'permission' => PermissionCode::RolesManage,
-            ],
-            [
-                'label' => 'Katalog & harga',
-                'description' => 'Layanan, workflow, dan price book.',
-                'route' => 'catalog.index',
-                'permission' => PermissionCode::CatalogView,
             ],
         ], fn (array $section): bool => $context->can($section['permission'])));
 

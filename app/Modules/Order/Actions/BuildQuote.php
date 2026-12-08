@@ -4,7 +4,10 @@ namespace App\Modules\Order\Actions;
 
 use App\Modules\Catalog\Actions\CaptureServiceSnapshot;
 use App\Modules\Catalog\Actions\ResolvePrice;
+use App\Modules\Catalog\Actions\ResolvePromotion;
 use App\Modules\Catalog\Enums\PriceTier;
+use App\Modules\Catalog\Enums\PromotionKind;
+use App\Modules\Catalog\Models\Promotion;
 use App\Modules\Catalog\Models\Service;
 use App\Modules\Customer\Models\Customer;
 use App\Modules\Identity\Models\Branch;
@@ -21,6 +24,7 @@ final class BuildQuote
         private readonly CalculateDeadline $deadlines,
         private readonly CaptureServiceSnapshot $snapshots,
         private readonly EnsureBranchAcceptsOrders $branchGuard,
+        private readonly ResolvePromotion $promotions,
     ) {}
 
     /**
@@ -119,7 +123,9 @@ final class BuildQuote
         }
 
         $serviceSubtotal = array_sum(array_column($lines, 'base_total_rupiah'));
-        $discount = $this->percentage($serviceSubtotal, $normalized['service_discount_percent']);
+        $promo = $this->promotions->handle($tenantId, $normalized['promo_code'], $quotedAt);
+        $promoSnapshot = $promo !== null ? $this->promotions->snapshot($promo) : null;
+        $discount = $this->quoteDiscount($serviceSubtotal, $normalized, $promo);
         $remainingDiscount = $discount;
         $lastIndex = count($lines) - 1;
 
@@ -166,6 +172,7 @@ final class BuildQuote
                 'expires_at' => $expiresAt->format('Y-m-d\TH:i:s\Z'),
                 'customer_snapshot' => $customerSnapshot,
                 'lines' => $lines,
+                'promo' => $promoSnapshot,
                 'totals' => [
                     'service_subtotal_rupiah' => $serviceSubtotal,
                     'discount_rupiah' => $discount,
@@ -175,6 +182,28 @@ final class BuildQuote
                 ],
             ],
         ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $normalized
+     */
+    private function quoteDiscount(int $serviceSubtotal, array $normalized, ?Promotion $promo): int
+    {
+        if ($promo === null) {
+            return $this->percentage($serviceSubtotal, (int) $normalized['service_discount_percent']);
+        }
+
+        if ((int) $normalized['service_discount_percent'] > 0) {
+            throw ValidationException::withMessages([
+                'service_discount_percent' => ['A manual discount cannot be combined with a promo code.'],
+            ]);
+        }
+
+        if ($promo->kind === PromotionKind::Percent) {
+            return min($serviceSubtotal, $this->percentage($serviceSubtotal, $promo->value));
+        }
+
+        return min($serviceSubtotal, $promo->value);
     }
 
     private function customer(int $tenantId, ?string $publicId): ?Customer

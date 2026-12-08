@@ -25,6 +25,7 @@ class StoreQuoteRequest extends ApiRequest
             'instructions' => ['nullable', 'string', 'max:2000'],
             'service_discount_percent' => ['sometimes', 'integer', 'min:0', 'max:100'],
             'discount_reason' => ['sometimes', 'nullable', 'string', 'max:1000'],
+            'promo_code' => ['sometimes', 'nullable', 'string', 'max:40'],
             'lines' => ['required', 'array', 'min:1', 'max:100'],
             'lines.*.service_id' => ['required', 'uuid'],
             'lines.*.measured_quantity' => ['required', 'string', 'numeric', 'gt:0', 'regex:/^(0|[1-9][0-9]{0,8})(\.[0-9]{1,3})?$/'],
@@ -44,6 +45,10 @@ class StoreQuoteRequest extends ApiRequest
 
                 if ((int) $this->input('service_discount_percent', 0) > 10 && ! $this->filled('discount_reason')) {
                     $validator->errors()->add('discount_reason', 'A reason is required for discounts above 10 percent.');
+                }
+
+                if ($this->filled('promo_code') && (int) $this->input('service_discount_percent', 0) > 0) {
+                    $validator->errors()->add('service_discount_percent', 'A manual discount cannot be combined with a promo code.');
                 }
             },
         ];

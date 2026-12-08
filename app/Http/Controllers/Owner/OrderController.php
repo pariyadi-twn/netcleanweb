@@ -124,6 +124,7 @@ class OrderController extends Controller
             'quantities.*' => ['nullable', 'string', 'regex:/^(0|[1-9][0-9]{0,8})([.,][0-9]{1,3})?$/'],
             'tiers' => ['sometimes', 'array'],
             'tiers.*' => ['nullable', 'in:regular,express'],
+            'promo_code' => ['nullable', 'string', 'max:40'],
         ]);
 
         $branch = Branch::query()->where('tenant_id', $context->tenantId)->where('public_id', $validated['branch_id'])->firstOrFail();
@@ -153,6 +154,7 @@ class OrderController extends Controller
                     'fulfillment_method' => 'pickup',
                     'pickup_branch_id' => $branch->public_id,
                     'service_discount_percent' => 0,
+                    'promo_code' => $validated['promo_code'] ?? null,
                     'lines' => $lines,
                 ],
                 $context->membershipId,

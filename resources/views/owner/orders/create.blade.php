@@ -19,7 +19,7 @@
                         <div class="flex justify-between gap-4 py-3 text-sm"><span>{{ $line['service_snapshot']['name'] ?? 'Layanan' }} · {{ $line['billable_quantity'] }} {{ $line['unit'] }}<span class="ml-1 text-xs text-muted">({{ $line['tier'] }})</span></span><span class="font-bold">Rp{{ number_format($line['line_total_rupiah'], 0, ',', '.') }}</span></div>
                     @endforeach
                 </div>
-                <dl class="mt-4 space-y-2 border-t border-divider pt-4 text-sm"><div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd>Rp{{ number_format($snapshot['totals']['service_subtotal_rupiah'], 0, ',', '.') }}</dd></div><div class="flex justify-between"><dt class="text-muted">Diskon</dt><dd>Rp{{ number_format($snapshot['totals']['discount_rupiah'], 0, ',', '.') }}</dd></div><div class="flex justify-between"><dt class="text-muted">Express</dt><dd>Rp{{ number_format($snapshot['totals']['express_surcharge_rupiah'], 0, ',', '.') }}</dd></div><div class="flex justify-between text-base font-extrabold"><dt>Total</dt><dd>Rp{{ number_format($snapshot['totals']['total_rupiah'], 0, ',', '.') }}</dd></div></dl>
+                <dl class="mt-4 space-y-2 border-t border-divider pt-4 text-sm"><div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd>Rp{{ number_format($snapshot['totals']['service_subtotal_rupiah'], 0, ',', '.') }}</dd></div><div class="flex justify-between"><dt class="text-muted">Diskon @if (! empty($snapshot['promo'])) · {{ $snapshot['promo']['code'] }}@endif</dt><dd>Rp{{ number_format($snapshot['totals']['discount_rupiah'], 0, ',', '.') }}</dd></div><div class="flex justify-between"><dt class="text-muted">Express</dt><dd>Rp{{ number_format($snapshot['totals']['express_surcharge_rupiah'], 0, ',', '.') }}</dd></div><div class="flex justify-between text-base font-extrabold"><dt>Total</dt><dd>Rp{{ number_format($snapshot['totals']['total_rupiah'], 0, ',', '.') }}</dd></div></dl>
             </section>
             <section class="rounded-container border border-divider bg-white p-5 shadow-sm">
                 <h2 class="text-base font-extrabold text-ink">Konfirmasi</h2>
@@ -64,6 +64,9 @@
             <section class="rounded-container border border-divider bg-white p-5 shadow-sm">
                 <h2 class="text-base font-extrabold text-ink">Hitung quote</h2>
                 <p class="mt-2 text-sm leading-6 text-muted">Harga dan tenggat dihitung server dari katalog aktif. Quote berlaku singkat; konfirmasi sebelum kedaluwarsa.</p>
+                <label class="mt-5 grid gap-1 text-xs font-bold text-muted">Kode promo (opsional)
+                    <input name="promo_code" value="{{ old('promo_code') }}" class="min-h-12 rounded-control border border-input bg-white px-3 text-sm font-normal uppercase" placeholder="HEMAT10">
+                </label>
                 <button class="mt-5 min-h-12 w-full rounded-control bg-brand-600 px-4 text-sm font-bold text-white hover:bg-brand-700">Hitung pesanan</button>
             </section>
         </form>

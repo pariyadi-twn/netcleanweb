@@ -29,6 +29,7 @@ final class NormalizeOrderInput
             'instructions' => $this->nullableTrimmed($input['instructions'] ?? null),
             'service_discount_percent' => (int) ($input['service_discount_percent'] ?? 0),
             'discount_reason' => $this->nullableTrimmed($input['discount_reason'] ?? null),
+            'promo_code' => $this->promoCode($input['promo_code'] ?? null),
             'lines' => array_map(fn (array $line): array => [
                 'service_id' => Str::lower((string) $line['service_id']),
                 'measured_quantity' => $this->quantity((string) $line['measured_quantity']),
@@ -64,5 +65,12 @@ final class NormalizeOrderInput
         $trimmed = trim($value);
 
         return $trimmed === '' ? null : $trimmed;
+    }
+
+    private function promoCode(mixed $value): ?string
+    {
+        $trimmed = $this->nullableTrimmed($value);
+
+        return $trimmed === null ? null : strtoupper($trimmed);
     }
 }

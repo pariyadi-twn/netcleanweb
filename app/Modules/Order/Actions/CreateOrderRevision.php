@@ -140,7 +140,7 @@ final class CreateOrderRevision
             $quoteSnapshot = $locked->quote->pricing_snapshot;
             $discountPercent = (int) ($quoteSnapshot['input']['service_discount_percent'] ?? 0);
             $serviceSubtotal = array_sum(array_column($lines, 'base_total_rupiah'));
-            $discount = $this->math->percentage($serviceSubtotal, $discountPercent);
+            $discount = $this->promoAwareDiscount($quoteSnapshot['promo'] ?? null, $serviceSubtotal, $discountPercent);
             $remainingDiscount = $discount;
             $lastIndex = count($lines) - 1;
 
@@ -198,6 +198,22 @@ final class CreateOrderRevision
 
             return $revision->refresh();
         });
+    }
+
+    /**
+     * @param  array<string, mixed>|null  $promo
+     */
+    private function promoAwareDiscount(?array $promo, int $serviceSubtotal, int $discountPercent): int
+    {
+        if ($promo === null) {
+            return $this->math->percentage($serviceSubtotal, $discountPercent);
+        }
+
+        if (($promo['kind'] ?? '') === 'percent') {
+            return min($serviceSubtotal, $this->math->percentage($serviceSubtotal, (int) ($promo['value'] ?? 0)));
+        }
+
+        return min($serviceSubtotal, (int) ($promo['value'] ?? 0));
     }
 
     private function ensureRevisionAllowed(Order $order, int $expectedVersion): void

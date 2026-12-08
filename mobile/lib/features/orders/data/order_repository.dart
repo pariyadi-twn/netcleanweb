@@ -30,6 +30,7 @@ class OrderRepository {
     required String branchId,
     required String? customerId,
     required List<OrderLineDraft> lines,
+    String? promoCode,
   }) async {
     final payload = await _api.post(
       '/orders/quotes',
@@ -38,6 +39,7 @@ class OrderRepository {
         'branch_id': branchId,
         'customer_id': ?customerId,
         'fulfillment_method': 'pickup',
+        'promo_code': ?promoCode,
         'lines': lines.map((line) => line.toRequestJson()).toList(),
       },
     );
@@ -51,6 +53,7 @@ class OrderRepository {
     required String? customerId,
     required List<OrderLineDraft> lines,
     required String commandId,
+    String? promoCode,
   }) async {
     final payload = await _api.post(
       '/orders',
@@ -62,6 +65,7 @@ class OrderRepository {
         'branch_id': branchId,
         'customer_id': ?customerId,
         'fulfillment_method': 'pickup',
+        'promo_code': ?promoCode,
         'lines': lines.map((line) => line.toRequestJson()).toList(),
       },
     );

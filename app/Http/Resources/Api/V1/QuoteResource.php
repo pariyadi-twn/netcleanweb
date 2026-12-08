@@ -25,6 +25,7 @@ class QuoteResource extends JsonResource
             'due_at' => $this->due_at?->utc()->format('Y-m-d\TH:i:s\Z'),
             'total_rupiah' => $this->total_rupiah,
             'totals' => $snapshot['totals'] ?? [],
+            'promo' => $snapshot['promo'] ?? null,
             'lines' => $snapshot['lines'] ?? [],
             'discount_approval' => $this->whenLoaded('discountApproval', fn (): ?array => $this->discountApproval === null ? null : [
                 'status' => $this->discountApproval->status->value,

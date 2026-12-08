@@ -104,10 +104,15 @@ class QuoteSummary {
     required this.dueAt,
     required this.expiresAt,
     required this.lines,
+    this.promoCode,
+    this.promoName,
+    this.discountRupiah = 0,
   });
 
   factory QuoteSummary.fromJson(Map<String, dynamic> json) {
     final lines = json['lines'];
+    final promo = json['promo'];
+    final totals = json['totals'];
     return QuoteSummary(
       id: '${json['id']}',
       totalRupiah: _asInt(json['total_rupiah']),
@@ -119,6 +124,9 @@ class QuoteSummary {
                 .map(QuoteLineSummary.fromJson)
                 .toList(growable: false)
           : const [],
+      promoCode: promo is Map<String, dynamic> ? '${promo['code']}' : null,
+      promoName: promo is Map<String, dynamic> ? '${promo['name']}' : null,
+      discountRupiah: totals is Map<String, dynamic> ? _asInt(totals['discount_rupiah']) : 0,
     );
   }
 
@@ -127,6 +135,9 @@ class QuoteSummary {
   final DateTime dueAt;
   final DateTime expiresAt;
   final List<QuoteLineSummary> lines;
+  final String? promoCode;
+  final String? promoName;
+  final int discountRupiah;
 }
 
 @immutable

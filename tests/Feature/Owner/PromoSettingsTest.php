@@ -4,6 +4,9 @@ namespace Tests\Feature\Owner;
 
 use App\Models\User;
 use App\Modules\Catalog\Models\Promotion;
+use App\Modules\Catalog\Models\Service;
+use App\Modules\Customer\Models\Customer;
+use App\Modules\Identity\Models\Branch;
 use App\Modules\Identity\Models\Tenant;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
@@ -152,5 +155,47 @@ class PromoSettingsTest extends TestCase
 
         $user = User::query()->where('email', 'production@uat.netclean.id')->sole();
         $this->actingAs($user)->withSession($session)->get('/promos')->assertForbidden();
+    }
+
+    public function test_cashier_web_quote_applies_promo_code(): void
+    {
+        [$owner, $tenant] = $this->scenario();
+        $branch = Branch::query()->where('tenant_id', $tenant->id)->where('code', 'UAT-MAIN')->sole();
+        $service = Service::query()->where('tenant_id', $tenant->id)->where('code', 'uat-kiloan')->sole();
+        $customer = Customer::query()->where('tenant_id', $tenant->id)->firstOrFail();
+        $session = ['tenant.public_id' => $tenant->public_id];
+
+        Promotion::factory()->for($tenant)->create(['code' => 'HEMAT10', 'name' => 'Promo Hemat 10', 'kind' => 'percent', 'value' => 10]);
+
+        $this->actingAs($owner)->withSession($session)->post('/orders/quote', [
+            'branch_id' => $branch->public_id,
+            'customer_id' => $customer->public_id,
+            'quantities' => [$service->public_id => '3.000'],
+            'tiers' => [$service->public_id => 'regular'],
+            'promo_code' => 'hemat10',
+        ])->assertRedirect(route('orders.create'))->assertSessionHas('status');
+
+        $this->actingAs($owner)->withSession($session)->get('/orders/create')
+            ->assertOk()
+            ->assertSee('HEMAT10');
+    }
+
+    public function test_web_quote_rejects_unknown_promo_code(): void
+    {
+        [$owner, $tenant] = $this->scenario();
+        $branch = Branch::query()->where('tenant_id', $tenant->id)->where('code', 'UAT-MAIN')->sole();
+        $service = Service::query()->where('tenant_id', $tenant->id)->where('code', 'uat-kiloan')->sole();
+        $customer = Customer::query()->where('tenant_id', $tenant->id)->firstOrFail();
+        $session = ['tenant.public_id' => $tenant->public_id];
+
+        $this->actingAs($owner)->withSession($session)->from(route('orders.create'))->post('/orders/quote', [
+            'branch_id' => $branch->public_id,
+            'customer_id' => $customer->public_id,
+            'quantities' => [$service->public_id => '3.000'],
+            'tiers' => [$service->public_id => 'regular'],
+            'promo_code' => 'TAKADA',
+        ])->assertRedirect(route('orders.create'))->assertSessionHasErrors('promo_code');
+
+        $this->actingAs($owner)->withSession($session)->get('/orders/create')->assertSee('promo');
     }
 }

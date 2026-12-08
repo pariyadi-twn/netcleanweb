@@ -19,6 +19,10 @@
             @endforeach
         </div>
         <dl class="mt-5 space-y-2 text-sm">
+            @if (($receipt['totals']['discount_rupiah'] ?? 0) > 0)
+                @php($promo = $order->quote?->pricing_snapshot['promo'] ?? null)
+                <div class="flex justify-between"><dt class="text-muted">Diskon @if ($promo) · {{ $promo['code'] }}@endif</dt><dd class="font-bold">-Rp{{ number_format($receipt['totals']['discount_rupiah'], 0, ',', '.') }}</dd></div>
+            @endif
             <div class="flex justify-between"><dt class="text-muted">Total</dt><dd class="font-bold">Rp{{ number_format($receipt['totals']['total_rupiah'], 0, ',', '.') }}</dd></div>
             <div class="flex justify-between"><dt class="text-muted">Dibayar</dt><dd class="font-bold">Rp{{ number_format($receipt['totals']['paid_rupiah'], 0, ',', '.') }}</dd></div>
             <div class="flex justify-between text-base"><dt class="font-bold">Sisa</dt><dd class="font-extrabold">Rp{{ number_format($receipt['totals']['balance_due_rupiah'], 0, ',', '.') }}</dd></div>

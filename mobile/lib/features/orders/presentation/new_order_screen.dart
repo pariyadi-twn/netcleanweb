@@ -28,6 +28,7 @@ class NewOrderScreen extends ConsumerStatefulWidget {
 
 class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
   final _customerQuery = TextEditingController();
+  final _promoCode = TextEditingController();
   final _quantities = <String, TextEditingController>{};
 
   Timer? _customerDebounce;
@@ -56,6 +57,7 @@ class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
   void dispose() {
     _customerDebounce?.cancel();
     _customerQuery.dispose();
+    _promoCode.dispose();
     for (final controller in _quantities.values) {
       controller.dispose();
     }
@@ -293,6 +295,9 @@ class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
             branchId: branch.id,
             customerId: _customer?.id,
             lines: lines,
+            promoCode: _promoCode.text.trim().isEmpty
+                ? null
+                : _promoCode.text.trim().toUpperCase(),
           );
       if (!mounted) {
         return;
@@ -339,6 +344,9 @@ class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
             customerId: _customer?.id,
             lines: lines,
             commandId: _acceptCommandId!,
+            promoCode: _promoCode.text.trim().isEmpty
+                ? null
+                : _promoCode.text.trim().toUpperCase(),
           );
       if (!mounted) {
         return;
@@ -401,6 +409,7 @@ class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
     for (final controller in _quantities.values) {
       controller.clear();
     }
+    _promoCode.clear();
     setState(() {
       _quote = null;
       _order = null;
@@ -510,6 +519,8 @@ class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
             _customerSection(context),
             const SizedBox(height: 16),
             _servicesSection(context),
+            const SizedBox(height: 16),
+            _promoSection(context),
             const SizedBox(height: 16),
             if (_quote != null) _quoteSection(context),
             if (_quote == null)
@@ -662,6 +673,26 @@ class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
     );
   }
 
+  Widget _promoSection(BuildContext context) {
+    return _Panel(
+      title: 'Kode promo',
+      child: TextFormField(
+        controller: _promoCode,
+        textCapitalization: TextCapitalization.characters,
+        decoration: const InputDecoration(
+          hintText: 'HEMAT10 (kosongkan jika tanpa promo)',
+          border: OutlineInputBorder(),
+          isDense: true,
+        ),
+        onChanged: (_) {
+          if (_quote != null && mounted) {
+            setState(() => _quote = null);
+          }
+        },
+      ),
+    );
+  }
+
   Widget _quoteSection(BuildContext context) {
     final quote = _quote!;
     final expired = quote.expiresAt.isBefore(DateTime.now());
@@ -687,6 +718,10 @@ class _NewOrderScreenState extends ConsumerState<NewOrderScreen> {
             ),
           ),
           const Divider(),
+          if (quote.promoCode != null)
+            _AmountRow(label: 'Promo ${quote.promoName}', value: quote.promoCode),
+          if (quote.discountRupiah > 0)
+            _AmountRow(label: 'Diskon', amount: -quote.discountRupiah),
           _AmountRow(label: 'Total', amount: quote.totalRupiah, strong: true),
           _AmountRow(
             label: 'Estimasi selesai',

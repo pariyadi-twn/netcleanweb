@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\V1\Cash\ExpenseController;
 use App\Http\Controllers\Api\V1\Catalog\PriceBookController;
 use App\Http\Controllers\Api\V1\Catalog\PriceEntryController;
 use App\Http\Controllers\Api\V1\Catalog\PriceResolutionController;
+use App\Http\Controllers\Api\V1\Catalog\PromotionController;
 use App\Http\Controllers\Api\V1\Catalog\ServiceController;
 use App\Http\Controllers\Api\V1\Catalog\ServicePublicationController;
 use App\Http\Controllers\Api\V1\Catalog\WorkflowTemplateController;
@@ -128,6 +129,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/customers/{customer}/consents', [CustomerConsentController::class, 'index'])->middleware('tenant');
         Route::post('/customers/{customer}/consents', [CustomerConsentController::class, 'store'])->middleware('tenant');
 
+        Route::get('/promotions', [PromotionController::class, 'index'])->middleware('tenant');
         Route::get('/services', [ServiceController::class, 'index'])->middleware('tenant');
         Route::post('/services', [ServiceController::class, 'store'])->middleware('tenant');
         Route::patch('/services/{service}/publication', ServicePublicationController::class)->middleware('tenant');

@@ -31,6 +31,8 @@ class Promotion extends TenantModel
             'kind' => PromotionKind::class,
             'value' => 'integer',
             'is_active' => 'boolean',
+            'starts_at' => 'datetime',
+            'ends_at' => 'datetime',
         ];
     }
 }

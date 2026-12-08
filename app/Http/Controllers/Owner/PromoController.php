@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Owner;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Catalog\Actions\CreatePromotion;
 use App\Modules\Catalog\Enums\PromotionKind;
 use App\Modules\Catalog\Models\Promotion;
 use App\Modules\Identity\Authorization\TenantContext;
@@ -47,7 +48,7 @@ class PromoController extends Controller
             'ends_at' => ['nullable', 'date', 'after_or_equal:today'],
         ]);
 
-        Promotion::query()->create($validated);
+        app(CreatePromotion::class)->handle($context->tenantId, $validated);
 
         return redirect()
             ->route('promos.index')

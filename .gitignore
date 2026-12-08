@@ -17,6 +17,7 @@
 /.zed
 /auth.json
 /docs/*
+!/docs/openapi.yaml
 /node_modules
 /public/build
 /public/fonts-manifest.dev.json

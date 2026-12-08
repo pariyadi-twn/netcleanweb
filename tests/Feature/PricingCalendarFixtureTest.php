@@ -17,7 +17,7 @@ class PricingCalendarFixtureTest extends TestCase
         parent::setUp();
 
         $this->fixture = json_decode(
-            (string) file_get_contents(base_path('docs/fixtures/pricing-calendar.json')),
+            (string) file_get_contents(base_path('tests/fixtures/pricing-calendar.json')),
             true,
             512,
             JSON_THROW_ON_ERROR,

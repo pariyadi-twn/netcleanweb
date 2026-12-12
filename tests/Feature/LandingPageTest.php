@@ -18,7 +18,10 @@ class LandingPageTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('Operasional laundry dalam satu alur')
+            ->assertSee('Laundry makin ramai.')
+            ->assertSee('Anda tetap pegang kendali.')
+            ->assertSee('Pilih paket sesuai tahap usaha.')
+            ->assertSee('Mulai kelola outlet pertama')
             ->assertSee('Buat akun owner')
             ->assertSee('Masuk ke konsol')
             ->assertSee(route('register'), false)

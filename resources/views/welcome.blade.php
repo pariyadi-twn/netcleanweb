@@ -3,13 +3,13 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="NetClean menyatukan kasir, produksi, QC, serah terima, dan kontrol owner laundry dalam satu alur yang rapi.">
+        <meta name="description" content="Rapikan order, kasir, produksi, QC, dan cabang dalam satu sistem. NetClean bantu owner laundry tetap pegang kendali saat usaha bertumbuh.">
         <meta name="theme-color" content="#0d1c11">
         <meta property="og:type" content="website">
-        <meta property="og:title" content="NetClean — Operasional laundry dalam satu alur">
-        <meta property="og:description" content="Dari nota kasir sampai serah terima, semua tercatat dan mudah dipantau.">
+        <meta property="og:title" content="NetClean — Kendali operasional laundry, dari satu dashboard">
+        <meta property="og:description" content="Order tercatat, kas lebih tertata, dan operasional cabang terlihat. Fokus kembangkan bisnis laundry Anda dengan NetClean.">
 
-        <title>NetClean — Operasional laundry dalam satu alur</title>
+        <title>NetClean — Kendali operasional laundry, dari satu dashboard</title>
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
@@ -18,7 +18,7 @@
             Lewati ke konten
         </a>
 
-        <header class="absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-chrome via-chrome/85 to-transparent text-white">
+        <header class="fixed inset-x-0 top-0 z-30 border-b border-white/10 bg-chrome/85 text-white shadow-xl shadow-black/5 backdrop-blur-xl">
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:py-7">
                 <a href="/" class="flex items-center gap-3 rounded-xl" aria-label="NetClean, kembali ke beranda">
                     <span class="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-brand-300 via-brand-400 to-brand-500 text-base font-black tracking-tight text-chrome shadow-lg shadow-brand-400/10">
@@ -34,7 +34,7 @@
                     <a href="#fitur" class="transition hover:text-white">Fitur</a>
                     <a href="#alur" class="transition hover:text-white">Alur kerja</a>
                     <a href="#peran" class="transition hover:text-white">Untuk siapa</a>
-                    <a href="#harga" class="transition hover:text-white">Harga</a>
+                    <a href="#harga" class="transition hover:text-white">Paket</a>
                     <a href="#faq" class="transition hover:text-white">FAQ</a>
                 </nav>
 
@@ -52,7 +52,7 @@
                     @if (Route::has('register'))
                         <a href="{{ route('register') }}" class="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-400 px-3 py-2.5 text-xs font-bold text-chrome shadow-lg shadow-brand-400/10 transition hover:bg-brand-300 sm:gap-2 sm:px-5 sm:text-sm">
                             <span class="sm:hidden">Mulai</span>
-                            <span class="hidden sm:inline">Mulai sekarang</span>
+                            <span class="hidden sm:inline">Buat akun owner</span>
                             <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                 <path d="M4.167 10h11.666M10.833 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
@@ -76,31 +76,31 @@
                                 <span class="absolute inline-flex size-full animate-ping rounded-full bg-brand-400 opacity-60"></span>
                                 <span class="relative inline-flex size-2 rounded-full bg-brand-400"></span>
                             </span>
-                            Platform operasional laundry
+                            Sistem operasional untuk owner laundry
                         </div>
 
                         <h1 class="mt-7 text-balance text-[2.8rem] font-extrabold leading-[1.03] tracking-[-0.045em] sm:text-6xl lg:text-[4.35rem]">
-                            Laundry jalan rapi.
-                            <span class="block bg-gradient-to-r from-brand-300 via-brand-300 to-brand-400 bg-clip-text text-transparent">Tanpa tumpukan kertas.</span>
+                            Laundry makin ramai.
+                            <span class="block bg-gradient-to-r from-brand-300 via-brand-300 to-brand-400 bg-clip-text text-transparent">Anda tetap pegang kendali.</span>
                         </h1>
 
                         <p class="mt-6 max-w-xl text-pretty text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
-                            Dari nota kasir sampai serah terima, NetClean menyatukan kasir, produksi, QC, dan kontrol owner dalam satu alur yang bisa dipantau dari mana saja.
+                            Pantau order, pembayaran, produksi, QC, dan cabang dari satu sistem. Tim tahu langkah berikutnya, sementara Anda bisa mengambil keputusan tanpa harus selalu berada di outlet.
                         </p>
 
                         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                             @if (Route::has('register'))
                                 <a href="{{ route('register') }}" class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-chrome shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-brand-300">
-                                    Buat akun owner
+                                    Mulai kelola outlet pertama
                                     <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                         <path d="M4.167 10h11.666M10.833 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </a>
                             @endif
-                            <a href="#alur" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white/85 backdrop-blur transition hover:border-white/30 hover:bg-white/[0.08] hover:text-white">
-                                Lihat cara kerja
+                            <a href="#harga" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white/85 backdrop-blur transition hover:border-white/30 hover:bg-white/[0.08] hover:text-white">
+                                Lihat paket langganan
                                 <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                    <path d="M10 4.167v11.666M5 10.833l5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M4.167 10h11.666M10.833 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </a>
                         </div>
@@ -108,11 +108,11 @@
                         <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-white/55">
                             <span class="inline-flex items-center gap-2">
                                 <svg class="size-4 text-brand-400" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                Web untuk owner
+                                Order mudah dilacak
                             </span>
                             <span class="inline-flex items-center gap-2">
                                 <svg class="size-4 text-brand-400" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                Android untuk staf
+                                Kas shift tercatat
                             </span>
                             <span class="inline-flex items-center gap-2">
                                 <svg class="size-4 text-brand-400" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.2 3.2 7.8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -226,27 +226,27 @@
                     <div class="mx-auto grid max-w-7xl gap-px px-5 sm:px-8 md:grid-cols-3">
                         <div class="flex items-center gap-3 py-5 md:py-6">
                             <span class="text-xs font-bold text-brand-400">01</span>
-                            <p class="text-sm font-semibold text-white/80">Nota dibuat, pembayaran tercatat</p>
+                            <p class="text-sm font-semibold text-white/80">Status order terlihat sampai serah terima</p>
                         </div>
                         <div class="flex items-center gap-3 border-t border-white/10 py-5 md:border-l md:border-t-0 md:pl-8 md:py-6">
                             <span class="text-xs font-bold text-brand-300">02</span>
-                            <p class="text-sm font-semibold text-white/80">Produksi berjalan, QC menjaga mutu</p>
+                            <p class="text-sm font-semibold text-white/80">Kasir dan produksi bekerja dalam satu alur</p>
                         </div>
                         <div class="flex items-center gap-3 border-t border-white/10 py-5 md:border-l md:border-t-0 md:pl-8 md:py-6">
                             <span class="text-xs font-bold text-brand-400">03</span>
-                            <p class="text-sm font-semibold text-white/80">Owner melihat semuanya, tanpa tebak-tebakan</p>
+                            <p class="text-sm font-semibold text-white/80">Owner memantau tanpa harus selalu di outlet</p>
                         </div>
                     </div>
                 </section>
             </section>
-            <section id="fitur" class="mx-auto max-w-7xl scroll-mt-8 px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
+            <section id="fitur" class="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
                 <div class="max-w-3xl">
-                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-600">Satu sistem, semua peran</p>
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-600">Dibangun untuk tantangan owner laundry</p>
                     <h2 class="mt-4 text-balance text-3xl font-extrabold tracking-[-0.035em] text-ink sm:text-4xl lg:text-5xl">
-                        Yang biasanya tercecer, sekarang jadi satu alur.
+                        Berhenti mengejar kabar. Mulai mengendalikan usaha.
                     </h2>
                     <p class="mt-5 max-w-2xl text-pretty text-base leading-7 text-muted sm:text-lg">
-                        Nggak perlu lagi cari nota di grup chat, menghitung ulang kas di akhir shift, atau menebak order mana yang sudah siap. Semua langkah punya tempatnya.
+                        Jangan biarkan nota tercecer, kas sulit dicocokkan, atau tim menunggu instruksi. Satukan pekerjaan harian agar Anda lebih mudah melihat apa yang perlu ditindaklanjuti.
                     </p>
                 </div>
 
@@ -260,9 +260,9 @@
                                         <path d="M8.5 11.5h7M8.5 14.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                                     </svg>
                                 </span>
-                                <h3 class="mt-5 text-xl font-bold tracking-tight sm:text-2xl">Kasir yang nggak bikin antre</h3>
+                                <h3 class="mt-5 text-xl font-bold tracking-tight sm:text-2xl">Layani pelanggan cepat, catatan tetap rapi</h3>
                                 <p class="mt-3 text-sm leading-6 text-muted sm:text-base">
-                                    Cari pelanggan, susun quote layanan, catat tunai atau transfer, lalu cetak nota. Satu layar, alur yang jelas.
+                                    Susun layanan, terapkan promo, catat pembayaran tunai atau transfer, lalu cetak nota dari satu alur kasir.
                                 </p>
                             </div>
                             <span class="hidden rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 sm:inline-flex">Front desk</span>
@@ -295,9 +295,9 @@
                                     <path d="m15.5 16.5 1.5 1.5 3-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <h3 class="mt-5 text-xl font-bold tracking-tight sm:text-2xl">Produksi yang kelihatan</h3>
+                            <h3 class="mt-5 text-xl font-bold tracking-tight sm:text-2xl">Pantau cucian sampai lolos QC</h3>
                             <p class="mt-3 text-sm leading-6 text-white/60 sm:text-base">
-                                Task per bag, QC, kesiapan, sampai serah terima. Kalau ada komplain, jejaknya tetap ada.
+                                Tim melihat task dan status berikutnya, lalu mencatat pemeriksaan mutu. Progres order lebih mudah ditelusuri saat pelanggan bertanya.
                             </p>
 
                             <div class="mt-7 space-y-2" aria-hidden="true">
@@ -324,9 +324,9 @@
                                 <path d="M7.5 8.5V7A2.5 2.5 0 0 1 10 4.5h4A2.5 2.5 0 0 1 16.5 7v1.5M8 13h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                             </svg>
                         </span>
-                        <h3 class="mt-5 text-xl font-bold tracking-tight sm:text-2xl">Kas yang bisa dipertanggungjawabkan</h3>
+                        <h3 class="mt-5 text-xl font-bold tracking-tight sm:text-2xl">Tahu posisi kas sebelum akhir bulan</h3>
                         <p class="mt-3 text-sm leading-6 text-muted sm:text-base">
-                            Buka shift, catat kas fisik, tutup shift. Selisih langsung kelihatan, bukan jadi misteri akhir bulan.
+                            Catat kas fisik saat buka dan tutup shift. Selisih lebih mudah terlihat, sehingga bisa ditindaklanjuti tanpa menebak.
                         </p>
                         <div class="mt-7 grid grid-cols-2 gap-2" aria-hidden="true">
                             <div class="rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200/70">
@@ -349,9 +349,9 @@
                                         <path d="M4.5 18.5V13m5 5.5V9m5 9.5V5m5 13.5v-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
                                     </svg>
                                 </span>
-                                <h3 class="mt-5 text-xl font-bold tracking-tight sm:text-2xl">Kontrol owner tanpa buka banyak tab</h3>
+                                <h3 class="mt-5 text-xl font-bold tracking-tight sm:text-2xl">Pegang kendali tanpa selalu di outlet</h3>
                                 <p class="mt-3 text-sm leading-6 text-muted sm:text-base">
-                                    Cabang, staf, akses, layanan, harga, dan pelanggan. Semua keputusan operasional ada dalam satu konsol.
+                                    Lihat cabang, staf, akses, layanan, harga, dan pelanggan dari satu konsol owner.
                                 </p>
                             </div>
                             <div class="grid shrink-0 grid-cols-3 gap-2" aria-hidden="true">
@@ -374,10 +374,10 @@
 
                 <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ([
-                        ['Riwayat order', 'Cari nota dan lihat perjalanan order tanpa buka buku.'],
-                        ['Komplain & rewash', 'Catat masalah, jadwalkan ulang, dan tutup dengan bukti.'],
-                        ['Akses berbasis peran', 'Owner, kasir, dan operator melihat yang relevan saja.'],
-                        ['Multi-cabang', 'Satu akun owner untuk mengawal beberapa lokasi.'],
+                        ['Riwayat order', 'Telusuri status dan perjalanan order saat dibutuhkan.'],
+                        ['Komplain & rewash', 'Catat masalah dan tindak lanjut dalam riwayat order.'],
+                        ['Akses berbasis peran', 'Setiap staf melihat informasi sesuai tanggung jawabnya.'],
+                        ['Multi-cabang', 'Pantau beberapa lokasi dari satu akun owner.'],
                     ] as [$title, $copy])
                         <div class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
                             <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-700">
@@ -392,20 +392,20 @@
                 </div>
             </section>
 
-            <section id="alur" class="scroll-mt-8 border-y border-slate-200 bg-canvas">
+            <section id="alur" class="scroll-mt-24 border-y border-slate-200 bg-canvas">
                 <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
                     <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
                         <div>
                             <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-600">Alur kerja</p>
                             <h2 class="mt-4 text-balance text-3xl font-extrabold tracking-[-0.035em] text-ink sm:text-4xl lg:text-5xl">
-                                Empat langkah. Satu cerita yang utuh.
+                                Setiap order bergerak. Anda tahu posisinya.
                             </h2>
                             <p class="mt-5 text-pretty text-base leading-7 text-muted">
-                                Setiap perpindahan order tercatat. Jadi saat pelanggan bertanya, jawabannya ada—bukan “coba saya cek dulu”.
+                                Dari kasir ke produksi hingga serah terima, perpindahan order tercatat. Saat pelanggan bertanya, tim Anda punya konteks untuk memberi jawaban.
                             </p>
                             @if (Route::has('register'))
                                 <a href="{{ route('register') }}" class="group mt-8 inline-flex items-center gap-2 text-sm font-bold text-brand-600">
-                                    Mulai alurnya sekarang
+                                    Mulai kelola outlet Anda
                                     <svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                         <path d="M4.167 10h11.666M10.833 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
@@ -417,10 +417,10 @@
                             <div aria-hidden="true" class="absolute bottom-8 left-[1.65rem] top-8 hidden w-px bg-slate-300 sm:block"></div>
 
                             @foreach ([
-                                ['01', 'Nota dibuat', 'Pelanggan, layanan, estimasi, dan total dihitung di kasir. Tidak ada nota yang hilang di chat.'],
-                                ['02', 'Pembayaran tercatat', 'Tunai, transfer, atau DP. Kas shift ikut tercatat otomatis.'],
-                                ['03', 'Produksi & QC', 'Operator menerima bag, menjalankan task, dan memastikan hasil lolos QC.'],
-                                ['04', 'Serah terima', 'Order siap diambil, bukti tercatat, dan riwayat pelanggan tetap tersimpan.'],
+                                ['01', 'Buat order dengan detail lengkap', 'Pelanggan, layanan, estimasi, dan total masuk ke sistem sejak awal.'],
+                                ['02', 'Catat pembayaran langsung', 'Tunai, transfer, atau DP tercatat dalam alur order dan kas shift.'],
+                                ['03', 'Proses dan periksa kualitas', 'Operator melihat task, memperbarui status, dan mencatat hasil QC sebelum order siap.'],
+                                ['04', 'Serahkan dengan riwayat utuh', 'Status siap, pembayaran, dan serah terima tetap terhubung ke order.'],
                             ] as [$number, $title, $copy])
                                 <li class="relative flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:gap-5 sm:p-5">
                                     <span class="relative z-10 grid size-9 shrink-0 place-items-center rounded-full bg-chrome text-[11px] font-bold text-brand-400 ring-4 ring-canvas sm:size-11 sm:text-xs">
@@ -437,16 +437,16 @@
                 </div>
             </section>
 
-            <section id="peran" class="mx-auto max-w-7xl scroll-mt-8 px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
+            <section id="peran" class="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
                 <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
                     <div class="max-w-2xl">
-                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-600">Untuk siapa</p>
+                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-600">Satu sistem untuk seluruh tim</p>
                         <h2 class="mt-4 text-balance text-3xl font-extrabold tracking-[-0.035em] text-ink sm:text-4xl lg:text-5xl">
-                            Satu tim. Tiga cara pandang.
+                            Tim fokus bekerja. Owner fokus bertumbuh.
                         </h2>
                     </div>
                     <p class="max-w-sm text-sm leading-6 text-muted">
-                        Tidak semua orang perlu melihat semuanya. NetClean membagi informasi sesuai peran dan kebutuhan kerja.
+                        Setiap orang melihat tugas yang relevan, sementara Anda tetap punya gambaran utuh untuk mengarahkan usaha.
                     </p>
                 </div>
 
@@ -461,7 +461,7 @@
                             </span>
                             <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Owner</span>
                         </div>
-                        <h3 class="mt-6 text-xl font-bold">Pegang kendali, bukan spreadsheet.</h3>
+                        <h3 class="mt-6 text-xl font-bold">Pantau usaha, ambil keputusan lebih cepat.</h3>
                         <ul class="mt-5 space-y-3 text-sm text-muted">
                             @foreach (['Pantau cabang dan tim', 'Atur layanan dan harga', 'Kelola akses staf'] as $item)
                                 <li class="flex items-center gap-2.5">
@@ -482,7 +482,7 @@
                             </span>
                             <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Kasir</span>
                         </div>
-                        <h3 class="mt-6 text-xl font-bold">Layani cepat, catat rapi.</h3>
+                        <h3 class="mt-6 text-xl font-bold">Layani pelanggan, catat setiap transaksi.</h3>
                         <ul class="mt-5 space-y-3 text-sm text-muted">
                             @foreach (['Buat order dan quote', 'Catat pembayaran', 'Buka dan tutup shift'] as $item)
                                 <li class="flex items-center gap-2.5">
@@ -503,7 +503,7 @@
                             </span>
                             <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Operator</span>
                         </div>
-                        <h3 class="mt-6 text-xl font-bold">Kerja jelas, hasil terjaga.</h3>
+                        <h3 class="mt-6 text-xl font-bold">Tahu tugasnya. Jaga kualitasnya.</h3>
                         <ul class="mt-5 space-y-3 text-sm text-muted">
                             @foreach (['Terima bag dan jalankan task', 'Lakukan QC sebelum siap', 'Serah terima dengan catatan'] as $item)
                                 <li class="flex items-center gap-2.5">
@@ -519,7 +519,7 @@
                     <div class="max-w-2xl">
                         <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-400">Dibuat untuk ritme laundry</p>
                         <p class="mt-4 text-balance text-2xl font-bold tracking-tight sm:text-3xl">
-                            Satu sumber kebenaran, dari meja kasir sampai meja lipat.
+                            Satu alur kerja yang rapi, dari order masuk sampai cucian diserahkan.
                         </p>
                     </div>
                     <div class="mt-7 flex flex-wrap gap-2 lg:mt-0 lg:shrink-0">
@@ -530,15 +530,15 @@
                 </div>
             </section>
 
-            <section id="harga" class="scroll-mt-8 border-y border-slate-200 bg-canvas">
+            <section id="harga" class="scroll-mt-24 border-y border-slate-200 bg-canvas">
                 <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
                     <div class="mx-auto max-w-2xl text-center">
-                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-600">Paket &amp; harga</p>
+                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-600">Paket langganan</p>
                         <h2 class="mt-4 text-balance text-3xl font-extrabold tracking-[-0.035em] text-ink sm:text-4xl lg:text-5xl">
-                            Tumbuh dari Rumahan sampai Bisnis.
+                            Pilih paket sesuai tahap usaha.
                         </h2>
                         <p class="mt-5 text-pretty text-base leading-7 text-muted">
-                            Mulai dari satu outlet di rumah, tambah modul operasional saat ramai, lalu buka cabang tanpa pindah sistem.
+                            Mulai dengan kebutuhan outlet hari ini. Pilihan paket tersedia untuk usaha rumahan, operasional satu cabang, hingga bisnis multi-cabang.
                         </p>
                     </div>
 
@@ -551,7 +551,7 @@
                                 <span class="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Starter</span>
                             </div>
                             <h3 class="mt-5 text-xl font-extrabold tracking-tight text-ink">Paket Rumahan</h3>
-                            <p class="mt-2 text-sm leading-6 text-muted">Untuk usaha laundry dari rumah yang baru mulai rapi.</p>
+                            <p class="mt-2 text-sm leading-6 text-muted">Untuk usaha rumahan atau outlet pertama yang ingin mulai tertib.</p>
 
                             <ul class="mt-6 space-y-3 text-sm text-muted">
                                 @foreach ([
@@ -572,7 +572,7 @@
 
                             @if (Route::has('register'))
                                 <a href="{{ route('register') }}" class="mt-8 inline-flex min-h-12 items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-ink transition hover:border-brand-600/40 hover:bg-brand-50">
-                                    Mulai paket Rumahan
+                                    Mulai dari Paket Rumahan
                                 </a>
                             @endif
                         </article>
@@ -583,10 +583,10 @@
                                 <span class="grid size-11 place-items-center rounded-2xl bg-brand-600 text-white">
                                     <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V10M9 20V4M14 20v-7M19 20V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                                 </span>
-                                <span class="rounded-full bg-brand-600 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Paling populer</span>
+                                <span class="rounded-full bg-brand-600 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Untuk operasional</span>
                             </div>
                             <h3 class="relative mt-5 text-xl font-extrabold tracking-tight text-ink">Paket Operasional <span class="text-brand-600">(Pro)</span></h3>
-                            <p class="relative mt-2 text-sm leading-6 text-muted">Semua fitur Rumahan, plus kontrol operasional dan keuangan.</p>
+                            <p class="relative mt-2 text-sm leading-6 text-muted">Untuk tim satu outlet yang membutuhkan kontrol operasional dan keuangan.</p>
 
                             <ul class="relative mt-6 space-y-3 text-sm text-muted">
                                 @foreach ([
@@ -603,7 +603,7 @@
 
                             @if (Route::has('register'))
                                 <a href="{{ route('register') }}" class="relative mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-700">
-                                    Mulai paket Pro
+                                    Kelola dengan Paket Pro
                                     <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666M10.833 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                 </a>
                             @endif
@@ -617,7 +617,7 @@
                                 <span class="rounded-full bg-brand-400/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-300">Multi-cabang</span>
                             </div>
                             <h3 class="mt-5 text-xl font-extrabold tracking-tight">Paket Bisnis</h3>
-                            <p class="mt-2 text-sm leading-6 text-white/60">Semua fitur Pro, plus kontrol penuh untuk jaringan cabang.</p>
+                            <p class="mt-2 text-sm leading-6 text-white/60">Untuk owner yang mengelola beberapa outlet dan tim.</p>
 
                             <ul class="mt-6 space-y-3 text-sm text-white/70">
                                 @foreach ([
@@ -635,31 +635,33 @@
 
                             @if (Route::has('register'))
                                 <a href="{{ route('register') }}" class="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-chrome transition hover:-translate-y-0.5 hover:bg-brand-200">
-                                    Mulai paket Bisnis
+                                    Siapkan bisnis multi-cabang
                                 </a>
                             @endif
                         </article>
                     </div>
 
-                    <p class="mt-8 text-center text-sm text-muted">Butuh bantuan memilih paket? Konsultasikan skala operasional kamu dengan tim kami saat pendaftaran.</p>
+                    <p class="mt-8 text-center text-sm text-muted">Mulai dengan membuat akun owner dan outlet pertama. Untuk memilih atau mengaktifkan paket langganan, hubungi tim NetClean.</p>
                 </div>
             </section>
 
-            <section id="faq" class="scroll-mt-8 border-t border-slate-200 bg-white">
+            <section id="faq" class="scroll-mt-24 border-t border-slate-200 bg-white">
                 <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:py-28">
                     <div>
                         <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-600">FAQ</p>
                         <h2 class="mt-4 text-balance text-3xl font-extrabold tracking-[-0.035em] text-ink sm:text-4xl">
-                            Hal yang sering ditanyakan.
+                            Sebelum laundry Anda berlangganan.
                         </h2>
                         <p class="mt-5 text-sm leading-6 text-muted">
-                            Belum menemukan jawabannya? Mulai dengan membuat akun owner dan lihat sendiri alurnya.
+                            Punya kebutuhan khusus untuk outlet atau tim Anda? Mulai dari akun owner dan siapkan operasional pertama.
                         </p>
                     </div>
 
                     <div class="divide-y divide-slate-200 border-y border-slate-200">
                         @foreach ([
+                            ['Apakah NetClean cocok untuk laundry yang baru mulai?', 'Cocok. Paket Rumahan membantu owner menata order, transaksi, pelanggan, dan laporan sejak outlet pertama.'],
                             ['Apakah NetClean bisa dipakai untuk beberapa cabang?', 'Bisa. Owner dapat mengelola cabang, staf, layanan, dan harga dari satu akun, dengan data operasional yang tetap terpisah per lokasi.'],
+                            ['Bagaimana cara memilih dan mengaktifkan paket?', 'Buat akun owner dan siapkan cabang pertama. Untuk memilih atau mengaktifkan paket sesuai skala usaha, hubungi tim NetClean.'],
                             ['Perangkat apa yang dibutuhkan?', 'Owner cukup memakai browser modern di laptop atau ponsel. Staf operasional menggunakan aplikasi Android untuk kasir dan produksi.'],
                             ['Apakah pembayaran tunai dan transfer didukung?', 'Ya. Kasir dapat mencatat pembayaran tunai maupun transfer, termasuk DP. Shift kas membantu menjaga uang fisik tetap cocok dengan catatan.'],
                             ['Bagaimana kalau pelanggan komplain?', 'Komplain dicatat dari order, lalu bisa diproses menjadi rewash dengan task baru. Riwayatnya tetap terhubung ke order asal.'],
@@ -686,12 +688,12 @@
                     <div aria-hidden="true" class="absolute -bottom-24 -right-16 size-72 rounded-full bg-brand-400/15 blur-3xl"></div>
 
                     <div class="relative mx-auto max-w-3xl">
-                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-400">Mulai dari satu cabang</p>
+                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-400">Saatnya usaha laundry naik kelas</p>
                         <h2 class="mt-4 text-balance text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl">
-                            Operasional lebih ringan. Tim lebih tenang.
+                            Laundry tertata. Anda punya ruang untuk bertumbuh.
                         </h2>
                         <p class="mx-auto mt-5 max-w-xl text-pretty text-sm leading-6 text-white/60 sm:text-base">
-                            Buat akun owner, atur cabang pertama, dan jalankan alur kasir sampai serah terima dalam satu sistem.
+                            Satukan kerja kasir, produksi, dan serah terima dalam satu sistem—agar Anda bisa fokus menjaga layanan dan mengembangkan bisnis.
                         </p>
                         <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                             @if (Route::has('register'))
@@ -718,7 +720,7 @@
                             <span class="text-base font-bold tracking-tight">NetClean</span>
                         </a>
                         <p class="mt-4 text-sm leading-6 text-muted">
-                            Operasional laundry yang rapi, dari nota pertama sampai serah terima terakhir.
+                            Satu alur kerja untuk order, tim, dan cabang—agar owner tetap memegang kendali saat usaha tumbuh.
                         </p>
                     </div>
 
@@ -729,7 +731,7 @@
                                 <li><a href="#fitur" class="transition hover:text-ink">Fitur</a></li>
                                 <li><a href="#alur" class="transition hover:text-ink">Alur kerja</a></li>
                                 <li><a href="#peran" class="transition hover:text-ink">Untuk siapa</a></li>
-                                <li><a href="#harga" class="transition hover:text-ink">Harga</a></li>
+                                <li><a href="#harga" class="transition hover:text-ink">Paket</a></li>
                                 <li><a href="#faq" class="transition hover:text-ink">FAQ</a></li>
                             </ul>
                         </div>

@@ -11,13 +11,13 @@ flutter test
 flutter build apk --debug --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
 ```
 
-Build UAT staging:
+Build APK UAT staging:
 
 ```bash
-flutter build apk --debug --dart-define=API_BASE_URL=https://staging.netclean.id/api/v1
+flutter build apk --release --dart-define=API_BASE_URL=https://staging.netclean.id/api/v1
 ```
 
-APK tersedia di `build/app/outputs/flutter-apk/app-debug.apk`. Keystore, `key.properties`, dan `local.properties` tidak boleh dimasukkan ke repository.
+APK universal tersedia di `build/app/outputs/flutter-apk/app-release.apk`. CI memverifikasi arsip APK sebelum mengunggah artifact `netclean-staff-staging-release`. Naikkan build number di `pubspec.yaml` untuk setiap APK baru yang akan dipasang sebagai pembaruan. Keystore, `key.properties`, dan `local.properties` tidak boleh dimasukkan ke repository.
 
 ## Scan kamera
 

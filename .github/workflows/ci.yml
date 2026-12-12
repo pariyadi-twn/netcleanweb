@@ -98,10 +98,16 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build apk --debug --dart-define=API_BASE_URL=https://staging.netclean.id/api/v1
+      - run: flutter build apk --release --dart-define=API_BASE_URL=https://staging.netclean.id/api/v1
+      - name: Verify staging APK
+        run: |
+          apk="build/app/outputs/flutter-apk/app-release.apk"
+          test -s "$apk"
+          unzip -tq "$apk"
+          sha256sum "$apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: netclean-staff-staging-debug
-          path: mobile/build/app/outputs/flutter-apk/app-debug.apk
+          name: netclean-staff-staging-release
+          path: mobile/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
